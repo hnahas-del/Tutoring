@@ -298,7 +298,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 36px; display: f
       <div class="sec-head">
         <p class="label">Enroll</p>
         <h2>Choose your subjects and see the cost.</h2>
-        <p>Tick the subjects you want and the number of hours for each. The total updates as you choose. Press Book my session to prepare your booking.</p>
+        <p>Tick the subjects you want and the number of hours for each. The total updates as you choose. Press Book my session to send your request.</p>
       </div>
       <form id="enroll-form" novalidate style="max-width:720px">
         <div class="row">
@@ -323,14 +323,13 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 36px; display: f
         </div>
         <div class="field"><label for="e-times">Best times to meet</label><input id="e-times" type="text" placeholder="For example: weekdays after 5 pm"></div>
         <div class="field"><label for="e-notes">Anything the tutor should know (optional)</label><input id="e-notes" type="text"></div>
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="e-gotcha">Leave this empty</label><input id="e-gotcha" type="text" tabindex="-1" autocomplete="off"></div>
         <button class="btn btn-primary" type="submit">Book my session</button>
         <p class="form-note" id="e-err" role="alert" hidden></p>
       </form>
-      <div class="booked" id="booked" hidden>
-        <h3 style="font-size:22px">Your booking is ready. One more step.</h3>
-        <p class="hint">It is not sent yet. Copy the message below and email it to hadi.nahas@hotmail.com. You will get a reply with your Zoom link to confirm the session.</p>
-        <div class="field"><label for="e-msg">Your booking message</label><textarea id="e-msg" readonly></textarea></div>
-        <div class="result-actions"><button class="btn btn-primary" type="button" id="e-copy">Copy message</button><span id="e-copy-status" aria-live="polite"></span></div>
+      <div class="booked" id="booked" hidden role="status">
+        <h3 style="font-size:22px">Booking request sent</h3>
+        <p class="hint">Thank you. I will email you soon with the date, time and your Zoom link.</p>
       </div>
     </section>
 
@@ -373,6 +372,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 36px; display: f
   <script>
   (function () {
     var PRICE = 40;
+    var FORM_URL = 'https://formspree.io/f/mzeggjvk';
     var form = document.getElementById('enroll-form');
     var picks = form.querySelectorAll('.pick');
     function val(id) { return document.getElementById(id).value.trim(); }
@@ -404,20 +404,28 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 36px; display: f
       if (!c.parts.length) missing.push('at least one subject');
       if (missing.length) { err.textContent = 'Please add ' + missing.join(', ') + '.'; err.hidden = false; return; }
       err.hidden = true;
-      var lines = ['New booking request', '', 'Name: ' + val('e-name'), 'Email: ' + val('e-email'), 'Grade: ' + val('e-grade'), 'Subjects: ' + c.parts.join(', '), 'Total hours: ' + c.hours, 'Total cost: $' + (c.hours * PRICE)];
-      if (val('e-times')) lines.push('Best times: ' + val('e-times'));
-      if (val('e-notes')) lines.push('Notes: ' + val('e-notes'));
-      document.getElementById('e-msg').value = lines.join('\n');
-      var box = document.getElementById('booked');
-      box.hidden = false;
-      document.getElementById('e-copy-status').textContent = '';
-      try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (x) {}
-    });
-
-    document.getElementById('e-copy').addEventListener('click', function () {
-      var area = document.getElementById('e-msg'), st = document.getElementById('e-copy-status');
-      function pick() { area.focus(); area.select(); st.textContent = 'Message selected. Press copy on your device.'; }
-      try { navigator.clipboard.writeText(area.value).then(function () { st.textContent = 'Copied.'; }, pick); } catch (x) { pick(); }
+      if (FORM_URL.indexOf('PASTE') === 0) { err.textContent = 'Booking is not connected yet. Add your Formspree link in the site file.'; err.hidden = false; return; }
+      var btn = form.querySelector('button[type=submit]');
+      btn.disabled = true; btn.textContent = 'Sending...';
+      fetch(FORM_URL, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'New booking request: ' + val('e-name'),
+          name: val('e-name'), email: val('e-email'), grade: val('e-grade'),
+          subjects: c.parts.join(', '), total_hours: String(c.hours), total_cost: '$' + (c.hours * PRICE),
+          best_times: val('e-times'), notes: val('e-notes'), _gotcha: val('e-gotcha')
+        })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('send failed');
+        form.hidden = true;
+        var box = document.getElementById('booked');
+        box.hidden = false;
+        try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (x) {}
+      }).catch(function () {
+        err.textContent = 'Could not send your booking. Check your connection and try again, or email hadi.nahas@hotmail.com.';
+        err.hidden = false; btn.disabled = false; btn.textContent = 'Book my session';
+      });
     });
   })();
   </script>
