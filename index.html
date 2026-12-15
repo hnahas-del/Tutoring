@@ -1,0 +1,431 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Tutoring Expert</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: lab-notebook page. Left-aligned hero with three element-style subject tiles; subject cards, a real 4-step sequence, then contact. */
+:root {
+  --bg: #F2F5F7;
+  --surface: #FFFFFF;
+  --fg: #0E1B26;
+  --muted: #4A5C6B;
+  --line: #D3DCE3;
+  --chem: #B83F08;
+  --chem-tint: #FBEAE0;
+  --phys: #1D4ED8;
+  --phys-tint: #E6ECFD;
+  --bio: #12763A;
+  --bio-tint: #E2F4E8;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B141C;
+    --surface: #121F2A;
+    --fg: #E8EFF4;
+    --muted: #9DAFBD;
+    --line: #25384A;
+    --chem: #FF9A5C;
+    --chem-tint: #2A1B12;
+    --phys: #86AEFF;
+    --phys-tint: #14213F;
+    --bio: #55DB86;
+    --bio-tint: #11281B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B141C;
+  --surface: #121F2A;
+  --fg: #E8EFF4;
+  --muted: #9DAFBD;
+  --line: #25384A;
+  --chem: #FF9A5C;
+  --chem-tint: #2A1B12;
+  --phys: #86AEFF;
+  --phys-tint: #14213F;
+  --bio: #55DB86;
+  --bio-tint: #11281B;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+.mono { font-family: var(--font-mono); }
+.label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+.chem { --c: var(--chem); --t: var(--chem-tint); }
+.phys { --c: var(--phys); --t: var(--phys-tint); }
+.bio  { --c: var(--bio);  --t: var(--bio-tint); }
+
+/* Header */
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 22px; text-decoration: none; letter-spacing: -0.01em; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; }
+nav a { text-decoration: none; color: var(--muted); padding-block: 4px; }
+nav a:hover { color: var(--fg); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 72px 64px; }
+.hero h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); font-weight: 700; }
+.hero .lede { margin-top: 20px; font-size: 18px; color: var(--muted); max-width: 52ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.btn { display: inline-block; font: 600 16px/1 var(--font-body); padding: 15px 22px; border: 1.5px solid var(--fg); border-radius: 4px; text-decoration: none; cursor: pointer; }
+.btn-primary { background: var(--fg); color: var(--bg); }
+.btn-ghost { background: transparent; color: var(--fg); }
+.btn:hover { opacity: 0.88; }
+.facts { margin-top: 28px; }
+
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tile { aspect-ratio: 1 / 1.15; border: 1.5px solid var(--c); background: var(--t); border-radius: 4px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.tile .unit { font-family: var(--font-mono); font-size: 12px; color: var(--c); }
+.tile .sym { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.4rem, 7vw, 3.8rem); line-height: 1; color: var(--c); }
+.tile .nm { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg); overflow-wrap: anywhere; }
+
+/* Sections */
+section { padding-block: 64px; border-top: 1px solid var(--line); }
+.sec-head { display: grid; gap: 10px; margin-bottom: 36px; max-width: 60ch; }
+.sec-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 700; }
+.sec-head p { color: var(--muted); }
+
+.subjects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.subject { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 22px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.subject-top { display: flex; align-items: center; gap: 14px; }
+.mini { width: 52px; height: 52px; flex: none; border: 1.5px solid var(--c); background: var(--t); color: var(--c); border-radius: 4px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 24px; }
+.subject h3 { font-size: 24px; font-weight: 700; }
+.topics { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.topics li { font-size: 14px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg); }
+.equation { margin-top: auto; padding-top: 16px; border-top: 1px dashed var(--line); font-family: var(--font-mono); font-size: 14px; color: var(--c); overflow-wrap: anywhere; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: step; }
+.steps li { counter-increment: step; border-top: 2px solid var(--fg); padding-top: 14px; display: grid; gap: 8px; align-content: start; }
+.steps li::before { content: "Step " counter(step); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.steps h3 { font-size: 20px; font-weight: 600; }
+.steps p { color: var(--muted); font-size: 15px; }
+
+.about { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.about h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+.about p { color: var(--muted); font-size: 15px; }
+
+/* Contact */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
+.details { display: grid; gap: 22px; }
+.details dt { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.details dd { margin: 4px 0 0; font-size: 18px; font-weight: 500; overflow-wrap: anywhere; user-select: all; }
+.details .note { font-size: 14px; color: var(--muted); font-weight: 400; user-select: auto; }
+
+form { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 24px; display: grid; gap: 16px; }
+.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label { font-size: 14px; font-weight: 600; }
+input, select, textarea { font: inherit; font-size: 16px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 11px 12px; width: 100%; min-width: 0; }
+textarea { min-height: 120px; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--phys); outline-offset: 2px; }
+.form-note { font-size: 13px; color: var(--muted); }
+#result { display: grid; gap: 12px; }
+#result[hidden] { display: none; }
+#composed { font-family: var(--font-mono); font-size: 13px; min-height: 160px; background: var(--bg); }
+.result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+#copy-status { font-size: 14px; color: var(--muted); }
+
+.prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.price-card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 22px; display: flex; align-items: center; gap: 16px; min-width: 0; }
+.price-card h3 { font-size: 20px; font-weight: 700; }
+.amount { font-family: var(--font-mono); font-size: 28px; font-weight: 500; color: var(--c); line-height: 1.2; margin-top: 4px; }
+.amount span { font-size: 14px; color: var(--muted); }
+.price-note { margin-top: 20px; color: var(--muted); font-size: 15px; }
+
+.picks { display: grid; gap: 10px; }
+.pick { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; background: var(--bg); }
+.pick.on { border-color: var(--c); background: var(--t); }
+.pick input[type=checkbox] { width: 20px; height: 20px; padding: 0; accent-color: var(--c); }
+.pick label { font-weight: 600; font-size: 16px; }
+.pick select { width: auto; padding: 8px 10px; }
+.pick select:disabled { opacity: 0.45; }
+.total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 1px dashed var(--line); padding-top: 14px; }
+.total .sum { font-family: var(--font-mono); font-size: 34px; font-weight: 500; }
+.booked { display: grid; gap: 12px; margin-top: 16px; max-width: 720px; }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 44px 48px; }
+  .subjects, .about, .prices { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  section { padding-block: 48px; }
+}
+@media (max-width: 520px) {
+  .steps, .row { grid-template-columns: minmax(0, 1fr); }
+  form { padding: 18px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn, nav a { transition: opacity 0.15s ease, color 0.15s ease; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <a class="brand" href="#top">Tutoring Expert</a>
+    <nav aria-label="Main">
+      <a href="#subjects">Subjects</a>
+      <a href="#sessions">How sessions work</a>
+      <a href="#about">What you get</a>
+      <a href="#results">Results</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#enroll">Enroll</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <p class="label">Online science tutoring</p>
+        <h1 style="margin-top:14px">Chemistry, physics and biology, taught live online.</h1>
+        <p class="lede">One-on-one sessions for students in grades 4, 5, 6, 7 and 8. We work through the topics you are stuck on, solve problems together, and practise for your exams.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#enroll">Book a session</a>
+          <a class="btn btn-ghost" href="#subjects">See the subjects</a>
+        </div>
+        <p class="facts label">Grades 4 to 8 · Video call · Shared whiteboard · Science only</p>
+      </div>
+      <div class="tiles" aria-label="The three subjects">
+        <div class="tile chem"><span class="unit">mol/L</span><span class="sym">Ch</span><span class="nm">Chemistry</span></div>
+        <div class="tile phys"><span class="unit">m/s²</span><span class="sym">Ph</span><span class="nm">Physics</span></div>
+        <div class="tile bio"><span class="unit">µm</span><span class="sym">Bi</span><span class="nm">Biology</span></div>
+      </div>
+    </div>
+
+    <section id="subjects">
+      <div class="sec-head">
+        <p class="label">Subjects</p>
+        <h2>Three sciences, taught to your syllabus.</h2>
+        <p>We teach grades 4, 5, 6, 7 and 8, and sessions follow your school curriculum. Tell me what you are studying and we start there.</p>
+      </div>
+      <div class="subjects">
+        <article class="subject chem">
+          <div class="subject-top"><span class="mini" aria-hidden="true">Ch</span><h3>Chemistry</h3></div>
+          <ul class="topics">
+            <li>States of matter</li><li>Atoms and elements</li><li>Mixtures and solutions</li><li>Physical and chemical changes</li><li>Acids and bases</li><li>The periodic table</li><li>Chemical reactions</li><li>Separating mixtures</li>
+          </ul>
+          <p class="equation">2H₂ + O₂ → 2H₂O</p>
+        </article>
+        <article class="subject phys">
+          <div class="subject-top"><span class="mini" aria-hidden="true">Ph</span><h3>Physics</h3></div>
+          <ul class="topics">
+            <li>Motion and speed</li><li>Forces</li><li>Energy</li><li>Sound</li><li>Light</li><li>Electric circuits</li><li>Magnets</li><li>Heat</li>
+          </ul>
+          <p class="equation">speed = distance ÷ time</p>
+        </article>
+        <article class="subject bio">
+          <div class="subject-top"><span class="mini" aria-hidden="true">Bi</span><h3>Biology</h3></div>
+          <ul class="topics">
+            <li>Cells</li><li>Plants and photosynthesis</li><li>Human body systems</li><li>Food chains</li><li>Ecosystems</li><li>Animal classification</li><li>Adaptation</li><li>Life cycles</li>
+          </ul>
+          <p class="equation">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="sessions">
+      <div class="sec-head">
+        <p class="label">How sessions work</p>
+        <h2>From first message to confident in the subject.</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Send a message</h3><p>Tell me the subject, your level, and what is giving you trouble. Add your exam date if you have one.</p></li>
+        <li><h3>Pick a time</h3><p>We agree on a time that suits you and set a regular weekly slot if you want one.</p></li>
+        <li><h3>Learn live</h3><p>We meet on a video call and use a shared whiteboard to draw, calculate and work through problems together.</p></li>
+        <li><h3>Practise after</h3><p>You get notes and practice questions after each session, so the next one starts with your answers.</p></li>
+      </ol>
+    </section>
+
+    <section id="about">
+      <div class="sec-head">
+        <p class="label">What you get</p>
+        <h2>Explanations that make the topic click.</h2>
+      </div>
+      <div class="about">
+        <div><h3>Worked examples</h3><p>Every new idea comes with a solved problem, then one for you to try, so you see the method before you use it.</p></div>
+        <div><h3>Exam practice</h3><p>Past-paper style questions, marking tips, and how to show your working so you keep the marks you earn.</p></div>
+        <div><h3>Homework help and extra sheets</h3><p>Help with your homework, plus extra sheets to solve at home, so you go into the exam ready for a high grade.</p></div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="sec-head">
+        <p class="label">Results</p>
+        <h2>We guarantee you pass.</h2>
+        <p>Our tutor has years of experience teaching chemistry, physics and biology, and many of the students we have taught have gone on to pass their exams.</p>
+      </div>
+      <div class="about">
+        <div><h3>Years of experience</h3><p>We have taught these three sciences for a long time, so we know what exams ask and where students lose marks.</p></div>
+        <div><h3>Students who passed</h3><p>Students we have taught have passed their exams and moved on to the next level with confidence.</p></div>
+        <div><h3>A pass guarantee</h3><p>We guarantee that you will pass. We keep working with you until you are ready for your exam.</p></div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="sec-head">
+        <p class="label">Pricing</p>
+        <h2>One simple rate for every subject.</h2>
+      </div>
+      <div class="prices">
+        <div class="price-card chem"><span class="mini" aria-hidden="true">Ch</span><div><h3>Chemistry</h3><p class="amount">$40 <span>per hour</span></p></div></div>
+        <div class="price-card phys"><span class="mini" aria-hidden="true">Ph</span><div><h3>Physics</h3><p class="amount">$40 <span>per hour</span></p></div></div>
+        <div class="price-card bio"><span class="mini" aria-hidden="true">Bi</span><div><h3>Biology</h3><p class="amount">$40 <span>per hour</span></p></div></div>
+      </div>
+      <p class="price-note">All sessions are one-on-one and online by video call.</p>
+    </section>
+
+    <section id="enroll">
+      <div class="sec-head">
+        <p class="label">Enroll</p>
+        <h2>Choose your subjects and see the cost.</h2>
+        <p>Tick the subjects you want and the number of hours for each. The total updates as you choose. Press Book my session to prepare your booking.</p>
+      </div>
+      <form id="enroll-form" novalidate style="max-width:720px">
+        <div class="row">
+          <div class="field"><label for="e-name">Student name</label><input id="e-name" type="text" autocomplete="name"></div>
+          <div class="field"><label for="e-email">Email</label><input id="e-email" type="email" autocomplete="email"></div>
+        </div>
+        <div class="field">
+          <label for="e-grade">Grade</label>
+          <select id="e-grade"><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+        </div>
+        <div class="field">
+          <span id="e-subj-l" style="font-size:14px;font-weight:600">Subjects and hours</span>
+          <div class="picks" role="group" aria-labelledby="e-subj-l">
+            <div class="pick chem"><input type="checkbox" id="e-chem" value="Chemistry"><label for="e-chem">Chemistry</label><select id="e-chem-h" aria-label="Hours of Chemistry" disabled></select></div>
+            <div class="pick phys"><input type="checkbox" id="e-phys" value="Physics"><label for="e-phys">Physics</label><select id="e-phys-h" aria-label="Hours of Physics" disabled></select></div>
+            <div class="pick bio"><input type="checkbox" id="e-bio" value="Biology"><label for="e-bio">Biology</label><select id="e-bio-h" aria-label="Hours of Biology" disabled></select></div>
+          </div>
+        </div>
+        <div class="total">
+          <div><div class="label">Total cost</div><div id="hours-txt" class="hint">Choose a subject to start</div></div>
+          <div class="sum" id="sum">$0</div>
+        </div>
+        <div class="field"><label for="e-times">Best times to meet</label><input id="e-times" type="text" placeholder="For example: weekdays after 5 pm"></div>
+        <div class="field"><label for="e-notes">Anything the tutor should know (optional)</label><input id="e-notes" type="text"></div>
+        <button class="btn btn-primary" type="submit">Book my session</button>
+        <p class="form-note" id="e-err" role="alert" hidden></p>
+      </form>
+      <div class="booked" id="booked" hidden>
+        <h3 style="font-size:22px">Your booking is ready. One more step.</h3>
+        <p class="hint">It is not sent yet. Copy the message below and email it to hadi.nahas@hotmail.com. You will get a reply with your Zoom link to confirm the session.</p>
+        <div class="field"><label for="e-msg">Your booking message</label><textarea id="e-msg" readonly></textarea></div>
+        <div class="result-actions"><button class="btn btn-primary" type="button" id="e-copy">Copy message</button><span id="e-copy-status" aria-live="polite"></span></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="sec-head" style="margin-bottom:28px">
+        <p class="label">Contact</p>
+        <h2>Ask a question or book a session.</h2>
+        <p>Send me an email with your name, the subject, your level and the times that suit you. I reply as soon as I can.</p>
+      </div>
+      <dl class="details">
+        <div>
+          <dt>Email</dt>
+          <dd><span id="mail">hadi.nahas@hotmail.com</span> <button class="btn btn-ghost" type="button" id="copy-mail" style="padding:8px 14px;font-size:14px;margin-left:8px">Copy email</button> <span id="copy-state" class="note" aria-live="polite"></span></dd>
+        </div>
+        <div>
+          <dt>Sessions</dt>
+          <dd>Online, by video call</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+  <script>
+  (function () {
+    var btn = document.getElementById('copy-mail');
+    var state = document.getElementById('copy-state');
+    var mail = document.getElementById('mail');
+    btn.addEventListener('click', function () {
+      function pick() {
+        var r = document.createRange(); r.selectNodeContents(mail);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        state.textContent = 'Email selected. Press copy.';
+      }
+      try {
+        navigator.clipboard.writeText('hadi.nahas@hotmail.com').then(function () { state.textContent = 'Copied.'; }, pick);
+      } catch (e) { pick(); }
+    });
+  })();
+  </script>
+
+  <script>
+  (function () {
+    var PRICE = 40;
+    var form = document.getElementById('enroll-form');
+    var picks = form.querySelectorAll('.pick');
+    function val(id) { return document.getElementById(id).value.trim(); }
+    function calc() {
+      var hours = 0, parts = [];
+      picks.forEach(function (p) {
+        var cb = p.querySelector('input'), sel = p.querySelector('select');
+        sel.disabled = !cb.checked;
+        p.classList.toggle('on', cb.checked);
+        if (cb.checked) { var h = parseInt(sel.value, 10); hours += h; parts.push(cb.value + ' (' + h + ' h)'); }
+      });
+      document.getElementById('sum').textContent = '$' + (hours * PRICE);
+      document.getElementById('hours-txt').textContent = hours ? hours + (hours === 1 ? ' hour' : ' hours') + ' at $' + PRICE + ' per hour' : 'Choose a subject to start';
+      return { hours: hours, parts: parts };
+    }
+    picks.forEach(function (p) {
+      var sel = p.querySelector('select');
+      for (var n = 1; n <= 10; n++) { var o = document.createElement('option'); o.value = String(n); o.textContent = n === 1 ? '1 hour' : n + ' hours'; sel.appendChild(o); }
+      p.querySelector('input').addEventListener('change', calc);
+      sel.addEventListener('change', calc);
+    });
+    calc();
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = document.getElementById('e-err'), c = calc(), missing = [];
+      if (!val('e-name')) missing.push('the student name');
+      if (!val('e-email') || val('e-email').indexOf('@') < 1) missing.push('a valid email');
+      if (!c.parts.length) missing.push('at least one subject');
+      if (missing.length) { err.textContent = 'Please add ' + missing.join(', ') + '.'; err.hidden = false; return; }
+      err.hidden = true;
+      var lines = ['New booking request', '', 'Name: ' + val('e-name'), 'Email: ' + val('e-email'), 'Grade: ' + val('e-grade'), 'Subjects: ' + c.parts.join(', '), 'Total hours: ' + c.hours, 'Total cost: $' + (c.hours * PRICE)];
+      if (val('e-times')) lines.push('Best times: ' + val('e-times'));
+      if (val('e-notes')) lines.push('Notes: ' + val('e-notes'));
+      document.getElementById('e-msg').value = lines.join('\n');
+      var box = document.getElementById('booked');
+      box.hidden = false;
+      document.getElementById('e-copy-status').textContent = '';
+      try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (x) {}
+    });
+
+    document.getElementById('e-copy').addEventListener('click', function () {
+      var area = document.getElementById('e-msg'), st = document.getElementById('e-copy-status');
+      function pick() { area.focus(); area.select(); st.textContent = 'Message selected. Press copy on your device.'; }
+      try { navigator.clipboard.writeText(area.value).then(function () { st.textContent = 'Copied.'; }, pick); } catch (x) { pick(); }
+    });
+  })();
+  </script>
+  <footer>
+    <span>© 2026 Tutoring Expert</span>
+    <span>Online tutoring in chemistry, physics and biology</span>
+  </footer>
+</div>
+
+
+</body></html>
